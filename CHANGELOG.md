@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.17](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.16...comfyui-touch-tooltips-v0.1.17) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependency playwright to v1.65.1 ([#68](https://github.com/laurigates/comfyui-touch-tooltips/issues/68)) ([cc47bca](https://github.com/laurigates/comfyui-touch-tooltips/commit/cc47bcab01c99428d5dce26b17a6ebffcc84bb58))
+
+
+### Miscellaneous
+
+* **deps:** update dependency virtualenv to v21.14.13 [security] ([#67](https://github.com/laurigates/comfyui-touch-tooltips/issues/67)) ([f8ba641](https://github.com/laurigates/comfyui-touch-tooltips/commit/f8ba6417ea2ec628ec07feb6727317b8ca89a352))
+
 ## [0.1.16](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.15...comfyui-touch-tooltips-v0.1.16) (2026-11-26)
 
 
