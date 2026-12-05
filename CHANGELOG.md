@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.18](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.17...comfyui-touch-tooltips-v0.1.18) (2026-12-05)
+
+
+### Miscellaneous
+
+* **deps:** lock file maintenance ([#70](https://github.com/laurigates/comfyui-touch-tooltips/issues/70)) ([385c288](https://github.com/laurigates/comfyui-touch-tooltips/commit/385c2889c82d801b252940b2b7e75fcbada84491))
+
 ## [0.1.17](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.16...comfyui-touch-tooltips-v0.1.17) (2026-11-30)
 
 
