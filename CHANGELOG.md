@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.19](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.18...comfyui-touch-tooltips-v0.1.19) (2026-12-09)
+
+
+### Miscellaneous
+
+* **claude:** reconcile Claude Code config with the repo baseline ([#74](https://github.com/laurigates/comfyui-touch-tooltips/issues/74)) ([0ac14cc](https://github.com/laurigates/comfyui-touch-tooltips/commit/0ac14cc0535b52bbbedb9695d38d8c2a95cf5f44))
+
 ## [0.1.18](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.17...comfyui-touch-tooltips-v0.1.18) (2026-12-05)
 
 
