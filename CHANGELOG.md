@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.20](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.19...comfyui-touch-tooltips-v0.1.20) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency playwright to v1.65.2 ([#73](https://github.com/laurigates/comfyui-touch-tooltips/issues/73)) ([d7f5596](https://github.com/laurigates/comfyui-touch-tooltips/commit/d7f5596dc9659845ccaa8c9a31740d5a826777b6))
+
+
+### Miscellaneous
+
+* **claude:** reconcile Claude Code config with the repo baseline ([#77](https://github.com/laurigates/comfyui-touch-tooltips/issues/77)) ([46adf69](https://github.com/laurigates/comfyui-touch-tooltips/commit/46adf69db0b78d1112ccb54bccc4489a25e5ba07))
+* **deps:** update dependency filelock to v4.3.0 [security] ([#72](https://github.com/laurigates/comfyui-touch-tooltips/issues/72)) ([3c63b16](https://github.com/laurigates/comfyui-touch-tooltips/commit/3c63b16154d1c0dd60e40b3073ada700f0c0b0b7))
+
 ## [0.1.19](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.18...comfyui-touch-tooltips-v0.1.19) (2026-12-09)
 
 
