@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.21](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.20...comfyui-touch-tooltips-v0.1.21) (2026-12-23)
+
+
+### Miscellaneous
+
+* **deps:** update dependency filelock to v4.3.0 [security] ([#80](https://github.com/laurigates/comfyui-touch-tooltips/issues/80)) ([976dee4](https://github.com/laurigates/comfyui-touch-tooltips/commit/976dee4f9a15fc7eaa204df93c5164f69cca81d4))
+
 ## [0.1.20](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.19...comfyui-touch-tooltips-v0.1.20) (2026-12-18)
 
 
