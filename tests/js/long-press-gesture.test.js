@@ -68,6 +68,11 @@ const NODE = {
 
 let canvasEl;
 
+/** Turn the second row into `type` for one test; afterEach puts it back. */
+const setSecondRowType = (type) => {
+  NODE.widgets[1].type = type;
+};
+
 /** Dispatch a touch pointer event at the canvas, where a real one would land. */
 const at = (type, x, y) => {
   canvasEl.dispatchEvent(
@@ -120,6 +125,7 @@ describe("comfyui-touch-tooltips long-press gesture", () => {
   });
 
   afterEach(() => {
+    setSecondRowType("number");
     vi.useRealTimers();
   });
 
@@ -165,19 +171,24 @@ describe("comfyui-touch-tooltips long-press gesture", () => {
     expect(popover()).not.toBeNull();
   });
 
-  it("leaves a number widget to ComfyUI's own Value dialog", () => {
-    // Releasing on a number widget opens the native Value dialog, so a popover
-    // here would land on top of it.
-    press(500, { x: 100, y: 80 });
-    expect(popover()).toBeNull();
+  // litegraph's widgetMap builds TextWidget for both "text" and "string".
+  it.each(["number", "text", "string"])(
+    "leaves a %s widget to ComfyUI's own Value dialog",
+    (type) => {
+      setSecondRowType(type);
+      // Releasing on this widget opens the native Value dialog, so a popover
+      // here would land on top of it.
+      press(500, { x: 100, y: 80 });
+      expect(popover()).toBeNull();
 
-    // Same release, same node, one row up: only the widget type differs.
-    press(500, { x: 100, y: 45 });
-    expect(popover()).not.toBeNull();
+      // Same release, same node, one row up: only the widget type differs.
+      press(500, { x: 100, y: 45 });
+      expect(popover()).not.toBeNull();
 
-    // The number's input socket opens no dialog and still explains the input.
-    popover().remove();
-    press(500, { x: 5, y: 80 });
-    expect(popover()?.textContent).toContain("How many sampling steps to run");
-  });
+      // The row's input socket opens no dialog and still explains the input.
+      popover().remove();
+      press(500, { x: 5, y: 80 });
+      expect(popover()?.textContent).toContain("How many sampling steps to run");
+    },
+  );
 });

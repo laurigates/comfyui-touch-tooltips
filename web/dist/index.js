@@ -251,8 +251,9 @@ function hitTestWidget(node, lx, ly) {
   }
   return null;
 }
+var VALUE_DIALOG_TYPES = new Set(["number", "text", "string"]);
 function opensNativeValueDialog(w) {
-  return w.type === "number";
+  return VALUE_DIALOG_TYPES.has(w.type ?? "");
 }
 function hitTestSocket(node, gx, gy) {
   if (node.flags?.collapsed)

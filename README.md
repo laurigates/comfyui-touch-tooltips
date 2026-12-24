@@ -49,9 +49,9 @@ presses outright — hold longer and you get the native context menu, with no
 tooltip competing for the same spot. Nothing here suppresses that menu; the two
 gestures simply occupy different halves of one press.
 
-**Number widgets are left to ComfyUI.** Lifting your finger on a widget such as
-`seed` or `steps` opens ComfyUI's own Value dialog, so this pack shows no
-tooltip there. Long-press the input socket at the left edge of the row to read
+**Number and text widgets are left to ComfyUI.** Lifting your finger on a widget
+such as `seed` or `filename_prefix` opens ComfyUI's own Value dialog, so this
+pack shows no tooltip there. Long-press the input socket at the left edge of the row to read
 the tooltip instead.
 
 The popover reads metadata that is already there (widget options, `INPUT_TYPES`

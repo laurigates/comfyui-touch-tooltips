@@ -24,7 +24,7 @@ const SCALE = 1.25;
 // the target widget — keeps the screenshot meaningful and deterministic across
 // frontend versions. Real metadata is preferred when present.
 const FALLBACK_TOOLTIP = "The algorithm used when sampling.";
-// Not a number widget: the pack leaves those to ComfyUI's Value dialog.
+// Not a number or text widget: the pack leaves those to ComfyUI's Value dialog.
 const TARGET_WIDGET = "sampler_name";
 
 async function dismissStartupDialog(page) {
