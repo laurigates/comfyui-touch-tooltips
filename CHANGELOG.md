@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.22](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.21...comfyui-touch-tooltips-v0.1.22) (2026-12-24)
+
+
+### Miscellaneous
+
+* **renovate:** keep runtime dependencies on a lower bound ([d43f06e](https://github.com/laurigates/comfyui-touch-tooltips/commit/d43f06e08a88f1b9b9d52e95d4bea618be8a9133))
+
 ## [0.1.21](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.20...comfyui-touch-tooltips-v0.1.21) (2026-12-23)
 
 
