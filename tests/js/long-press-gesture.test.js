@@ -172,9 +172,8 @@ describe("comfyui-touch-tooltips long-press gesture", () => {
   });
 
   // litegraph's widgetMap builds TextWidget for both "text" and "string".
-  it.each(["number", "text", "string"])(
-    "leaves a %s widget to ComfyUI's own Value dialog",
-    (type) => {
+  for (const type of ["number", "text", "string"]) {
+    it(`leaves a ${type} widget to ComfyUI's own Value dialog`, () => {
       setSecondRowType(type);
       // Releasing on this widget opens the native Value dialog, so a popover
       // here would land on top of it.
@@ -189,6 +188,6 @@ describe("comfyui-touch-tooltips long-press gesture", () => {
       popover().remove();
       press(500, { x: 5, y: 80 });
       expect(popover()?.textContent).toContain("How many sampling steps to run");
-    },
-  );
+    });
+  }
 });
