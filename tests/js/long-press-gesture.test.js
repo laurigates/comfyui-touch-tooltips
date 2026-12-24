@@ -37,20 +37,32 @@ import { __registered, app } from "./__mocks__/app.js";
 
 const POPOVER = "#ttt-popover";
 
-/** A node whose widget band is y ∈ [40, 60] across the full 200px width. */
+/**
+ * A node with two widget bands across the full 200px width: a combo at
+ * y ∈ [40, 60] and a number at y ∈ [70, 90]. The number's input socket sits at
+ * the left edge of its row, as ComfyUI draws a widget-backed input.
+ */
 const NODE = {
   pos: [0, 0],
   size: [200, 100],
   widgets: [
     {
+      name: "sampler_name",
+      type: "combo",
+      last_y: 40,
+      computeSize: () => [200, 20],
+      options: { tooltip: "The algorithm used when sampling" },
+    },
+    {
       name: "steps",
       type: "number",
-      last_y: 40,
+      last_y: 70,
       computeSize: () => [200, 20],
       options: { tooltip: "How many sampling steps to run" },
     },
   ],
-  getConnectionPos: () => null,
+  inputs: [{ name: "steps", type: "INT", tooltip: "How many sampling steps to run" }],
+  getConnectionPos: () => [0, 80],
   constructor: { nodeData: { description: "a node" } },
 };
 
@@ -116,8 +128,8 @@ describe("comfyui-touch-tooltips long-press gesture", () => {
     // touchend handler opens LiteGraph's context menu. Ours.
     press(500);
     expect(popover()).not.toBeNull();
-    expect(popover().textContent).toContain("How many sampling steps to run");
-    expect(popover().textContent).toContain("steps");
+    expect(popover().textContent).toContain("The algorithm used when sampling");
+    expect(popover().textContent).toContain("sampler_name");
 
     // 700 ms: the native menu fires for this press, so this pack must not.
     // Paired with the assertion above in one test — a "did not fire" that has
@@ -151,5 +163,21 @@ describe("comfyui-touch-tooltips long-press gesture", () => {
 
     press(500);
     expect(popover()).not.toBeNull();
+  });
+
+  it("leaves a number widget to ComfyUI's own Value dialog", () => {
+    // Releasing on a number widget opens the native Value dialog, so a popover
+    // here would land on top of it.
+    press(500, { x: 100, y: 80 });
+    expect(popover()).toBeNull();
+
+    // Same release, same node, one row up: only the widget type differs.
+    press(500, { x: 100, y: 45 });
+    expect(popover()).not.toBeNull();
+
+    // The number's input socket opens no dialog and still explains the input.
+    popover().remove();
+    press(500, { x: 5, y: 80 });
+    expect(popover()?.textContent).toContain("How many sampling steps to run");
   });
 });

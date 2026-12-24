@@ -1,10 +1,10 @@
 // Playwright driver for the README screenshot (long-press tooltip popover).
 //
-// This pack has no static surface: its popover only appears ~450ms into a live
-// touch long-press on the canvas. We synthesize that through the pack's real
+// This pack has no static surface: its popover only appears when a touch
+// long-press on the canvas is released inside the pack's 450–600ms window. We synthesize that through the pack's real
 // public path — dispatch a TOUCH `pointerdown` on the actual <canvas> element at
-// the screen position of a widget that carries tooltip metadata, wait out the
-// long-press timer, then screenshot the `#ttt-popover` the pack appends to
+// the screen position of a widget that carries tooltip metadata, release it
+// inside the window, then screenshot the `#ttt-popover` the pack appends to
 // <body>. No graph mutation; read-only hit-test → popover, exactly as on-device.
 
 import { readFile } from "node:fs/promises";
@@ -18,13 +18,14 @@ const OUT_DIR = process.env.OUT_DIR || "/out";
 const BASE_URL = process.env.COMFYUI_URL || "http://127.0.0.1:8188/";
 
 const POPOVER = "#ttt-popover";
-const LONG_PRESS_MS = 450; // must match src/index.ts
+const HOLD_MS = 500; // between LONG_PRESS_MS and NATIVE_CONTEXT_MENU_MS in src/index.ts
 const SCALE = 1.25;
 // A representative tooltip used only if the frontend bundle doesn't ship one for
 // the target widget — keeps the screenshot meaningful and deterministic across
 // frontend versions. Real metadata is preferred when present.
-const FALLBACK_TOOLTIP = "The random seed used to create the noise for sampling.";
-const TARGET_WIDGET = "seed";
+const FALLBACK_TOOLTIP = "The algorithm used when sampling.";
+// Not a number widget: the pack leaves those to ComfyUI's Value dialog.
+const TARGET_WIDGET = "sampler_name";
 
 async function dismissStartupDialog(page) {
   await page.keyboard.press("Escape");
@@ -116,25 +117,21 @@ async function main() {
   // Drive a REAL touch long-press via CDP — the on-device path. A synthetic
   // PointerEvent doesn't populate the fields LiteGraph's
   // convertEventToCanvasOffset reads, so the hit-test silently no-ops. The
-  // touch is held (no touchEnd) across the long-press window so the popover
-  // appears; we screenshot it, then release.
+  // popover is committed on release, so hold for HOLD_MS, lift, then shoot.
   const cdp = await context.newCDPSession(page);
   await cdp.send("Input.dispatchTouchEvent", {
     type: "touchStart",
     touchPoints: [{ x: target.clientX, y: target.clientY }],
   });
 
-  console.log("Waiting out the long-press timer + popover...");
-  try {
-    await page.waitForSelector(POPOVER, { state: "visible", timeout: LONG_PRESS_MS + 4_000 });
-    await page.waitForTimeout(250);
-    console.log(`Capturing ${OUT_DIR}/tooltip.png...`);
-    // Shoot just the popover element — a region clip would catch LiteGraph's
-    // own long-press context menu, which also fires on the held touch.
-    await page.locator(POPOVER).screenshot({ path: `${OUT_DIR}/tooltip.png` });
-  } finally {
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  }
+  await page.waitForTimeout(HOLD_MS);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+
+  console.log("Waiting for the popover...");
+  await page.waitForSelector(POPOVER, { state: "visible", timeout: 4_000 });
+  await page.waitForTimeout(250);
+  console.log(`Capturing ${OUT_DIR}/tooltip.png...`);
+  await page.locator(POPOVER).screenshot({ path: `${OUT_DIR}/tooltip.png` });
   await browser.close();
 }
 

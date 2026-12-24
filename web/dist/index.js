@@ -251,6 +251,9 @@ function hitTestWidget(node, lx, ly) {
   }
   return null;
 }
+function opensNativeValueDialog(w) {
+  return w.type === "number";
+}
 function hitTestSocket(node, gx, gy) {
   if (node.flags?.collapsed)
     return null;
@@ -414,6 +417,8 @@ function attach(attempt = 0) {
     } else {
       const widget = hitTestWidget(node, lx, ly);
       if (widget) {
+        if (opensNativeValueDialog(widget))
+          return;
         hit = { type: "widget", widget };
       } else if (hitTestTitle(node, lx, ly)) {
         hit = { type: "title" };
@@ -486,6 +491,7 @@ export {
   hitTestTitle,
   hitTestWidget,
   lookupInputSpec,
+  opensNativeValueDialog,
   resolveTooltipForHit,
   tooltipFromInputSpec,
   widgetHeight
