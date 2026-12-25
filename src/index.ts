@@ -210,9 +210,7 @@ interface SocketHit {
 
 /** Discriminated hit result: a widget, a socket, or the node's title region. */
 type Hit =
-  | { type: "widget"; widget: Widget }
-  | { type: "socket"; socket: SocketHit }
-  | { type: "title" };
+  { type: "widget"; widget: Widget } | { type: "socket"; socket: SocketHit } | { type: "title" };
 
 /** Resolved popover content for a hit. */
 interface TooltipInfo {
