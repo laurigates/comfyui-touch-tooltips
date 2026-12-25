@@ -12,7 +12,7 @@
     "knip": "knip"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.15",
+    "@biomejs/biome": "^2.6.11",
     "@comfyorg/comfyui-frontend-types": "^1.60.0",
     "jsdom": "^30.0.1",
     "knip": "^5.0.0",
