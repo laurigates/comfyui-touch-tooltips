@@ -292,6 +292,18 @@ export function hitTestWidget(node: GraphNode, lx: number, ly: number): Widget |
   return null;
 }
 
+/** Widget types litegraph builds as `NumberWidget` or `TextWidget`. */
+const VALUE_DIALOG_TYPES: ReadonlySet<string> = new Set(["number", "text", "string"]);
+
+/**
+ * Whether ComfyUI opens its own "Value" dialog when this widget is released on
+ * (litegraph `NumberWidget` / `TextWidget` `onClick`, at any press length). The pack never
+ * blocks that release, so a popover here would open together with the dialog.
+ */
+export function opensNativeValueDialog(w: Widget): boolean {
+  return VALUE_DIALOG_TYPES.has(w.type ?? "");
+}
+
 /**
  * Hit-test graph-space (gx, gy) against the node's input then output sockets,
  * within a fixed touch radius. Uses the canonical socket positions from
@@ -525,6 +537,7 @@ function attach(attempt = 0): void {
     } else {
       const widget = hitTestWidget(node, lx, ly);
       if (widget) {
+        if (opensNativeValueDialog(widget)) return;
         hit = { type: "widget", widget };
       } else if (hitTestTitle(node, lx, ly)) {
         hit = { type: "title" };

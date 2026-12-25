@@ -27,6 +27,24 @@
       "after": ""
     },
     {
+      "label": "number and text widgets are not skipped (a popover opens together with ComfyUI's Value dialog)",
+      "file": "src/index.ts",
+      "before": "        if (opensNativeValueDialog(widget)) return;\n",
+      "after": ""
+    },
+    {
+      "label": "every widget is skipped (widgets lose their tooltip altogether)",
+      "file": "src/index.ts",
+      "before": "  return VALUE_DIALOG_TYPES.has(w.type ?? \"\");",
+      "after": "  return w.type !== \"\";"
+    },
+    {
+      "label": "only number widgets are skipped (text rows open the popover and the Value dialog together)",
+      "file": "src/index.ts",
+      "before": "new Set([\"number\", \"text\", \"string\"])",
+      "after": "new Set([\"number\"])"
+    },
+    {
       "label": "commit() is inert (nothing ever fires) — pins that every \"does not fire\" assertion has a live positive beside it",
       "file": "src/index.ts",
       "before": "  const commit = (down: PointerEvent, screenX: number, screenY: number): void => {\n    let graphPos",
