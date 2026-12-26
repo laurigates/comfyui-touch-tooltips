@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.23](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.22...comfyui-touch-tooltips-v0.1.23) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update dependency playwright to v1.66.0 ([#81](https://github.com/laurigates/comfyui-touch-tooltips/issues/81)) ([ae1f32a](https://github.com/laurigates/comfyui-touch-tooltips/commit/ae1f32ab8a937a70031e35b9a351b6b20f0dff49))
+* skip the long-press tooltip on number and text widgets ([#87](https://github.com/laurigates/comfyui-touch-tooltips/issues/87)) ([2bbb782](https://github.com/laurigates/comfyui-touch-tooltips/commit/2bbb782d758f3017c92bcdb69bade1463c3cac74))
+
+
+### Miscellaneous
+
+* **deps:** update all non-major dependencies ([#90](https://github.com/laurigates/comfyui-touch-tooltips/issues/90)) ([8a6f628](https://github.com/laurigates/comfyui-touch-tooltips/commit/8a6f628dfafe03b61817775c50bb7529da66a711))
+
 ## [0.1.22](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.21...comfyui-touch-tooltips-v0.1.22) (2026-12-24)
 
 
