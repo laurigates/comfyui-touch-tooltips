@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.24](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.23...comfyui-touch-tooltips-v0.1.24) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ci:** match the pre-commit Biome version to biome.json ([#91](https://github.com/laurigates/comfyui-touch-tooltips/issues/91)) ([a3fcbef](https://github.com/laurigates/comfyui-touch-tooltips/commit/a3fcbefa3c54bc204807c4a8a1e39e1ae4f49310))
+
+
+### Miscellaneous
+
+* adopt the shared tooling standard ([#88](https://github.com/laurigates/comfyui-touch-tooltips/issues/88)) ([773a531](https://github.com/laurigates/comfyui-touch-tooltips/commit/773a531ca34550025fc3336369418a6a020b21ab))
+
 ## [0.1.23](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.22...comfyui-touch-tooltips-v0.1.23) (2026-12-25)
 
 
