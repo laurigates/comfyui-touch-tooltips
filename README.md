@@ -14,7 +14,7 @@ Long-press tooltips for ComfyUI widgets, sockets, and node titles on touch devic
 > touch-friendly gestures and HTML popovers that replace clunky native
 > LiteGraph interactions, additive and non-clobbering.
 
-![A long-press popover showing the seed widget's tooltip on a KSampler node](docs/tooltip.png)
+![A long-press popover showing the sampler_name widget's tooltip on a KSampler node](docs/tooltip.png)
 
 *Long-press a widget, socket, or node title on a touch device to read its tooltip.*
 
@@ -48,6 +48,11 @@ menu for a press it measures as longer than 600ms, so this pack declines those
 presses outright — hold longer and you get the native context menu, with no
 tooltip competing for the same spot. Nothing here suppresses that menu; the two
 gestures simply occupy different halves of one press.
+
+**Number and text widgets are left to ComfyUI.** Lifting your finger on a widget
+such as `seed` or `filename_prefix` opens ComfyUI's own Value dialog, so this
+pack shows no tooltip there. Long-press the input socket at the left edge of the row to read
+the tooltip instead.
 
 The popover reads metadata that is already there (widget options, `INPUT_TYPES`
 specs, socket and node-def tooltips); it never fabricates text. When an element

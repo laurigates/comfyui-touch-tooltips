@@ -33,6 +33,7 @@ without a browser (no jsdom — by design, matching the other packs in the vein)
 
 - **Pure helpers** (exported, unit-tested in `tests/js/`):
   - `hitTestWidget(node, x, y)` — which widget (if any) is under the canvas-space point.
+  - `opensNativeValueDialog(widget)` — true for `type` `number`, `text` and `string`. A release there opens ComfyUI's Value dialog, so `commit()` shows no popover (decided 2026-12-24: skip the widget rather than block the native tap). The row's input socket still shows the tooltip.
   - `hitTestSocket(node, x, y)` — which input/output slot is under the point (within `SOCKET_HIT_RADIUS_PX`).
   - `hitTestTitle(node, x, y)` — whether the point is on the node title bar.
   - `resolveTooltipForHit(hit)` — given a widget/socket/title hit, returns `{label, type, tooltip}` by walking the lookup chain below.
@@ -186,6 +187,7 @@ device or emulated touch). Hard-refresh the tab after editing.
 | 11 | Press ~500ms on a widget and lift | popover appears; **no** LiteGraph context menu |
 | 12 | Press ~1s on the same widget and lift | LiteGraph's context menu appears; **no** popover |
 | 13 | Repeat 11–12 on iOS Safari and Android Chrome | the 450–600ms window is hittable by an actual thumb — if it is not, lower `LONG_PRESS_MS` (issue #6 is the open question) |
+| 14 | Press ~500ms on a number or text widget (`seed`, `filename_prefix`) and lift | ComfyUI's Value dialog opens; **no** popover. The row's input socket still shows the popover |
 
 ## Releases
 
