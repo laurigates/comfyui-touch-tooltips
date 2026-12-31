@@ -93,7 +93,7 @@ the label + type still helps, and an empty popover would read as a bug.
 | `knip.json` | Dead-code / unused-dependency check config. |
 | `pyproject.toml` | Comfy Registry metadata. `PublisherId` + `version` are the fields you touch. `[tool.comfy] includes = ["web/dist"]` force-ships the built artifact. |
 | `package.json` | Dev toolchain — `bun build`, `tsc`, Vitest, Biome, knip. |
-| `.github/workflows/` | `ci.yml` (ruff/biome/typecheck+build/pytest/vitest/gitleaks), `publish.yml` (builds, then auto-publishes on version bump), `release-please.yml`. |
+| `.github/workflows/` | `ci.yml` (ruff/biome/typecheck+build/pytest/vitest/gitleaks), `publish.yml` (builds, then publishes when a GitHub release is published), `release-please.yml`. |
 | `tests/` | pytest stub suite. `tests/js/` Vitest: `touch-tooltips.test.js` (pure hit-test + lookup helpers, node env) and `long-press-gesture.test.js` (the gesture layer, jsdom). `tests/mutations.json` is the mutation table for the latter — `just mutation-check comfyui-touch-tooltips` from the workspace root. |
 | `justfile` | `lint`, `format`, `typecheck`, `build`, `knip`, `test`, `check` recipes — the local CI gate. |
 
@@ -191,7 +191,8 @@ device or emulated touch). Hard-refresh the tab after editing.
 
 ## Releases
 
-Bump `version` in `pyproject.toml` and push to `main` →
+Merge the release-please PR (it sets `version`) → the published GitHub
+release triggers `publish.yml` →
 `Comfy-Org/publish-node-action` publishes to the Comfy Registry. Requires
 the `REGISTRY_ACCESS_TOKEN` repo secret. Use conventional commits;
 release-please maintains `CHANGELOG.md` and the version bump PR.
