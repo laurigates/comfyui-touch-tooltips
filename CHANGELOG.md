@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.25](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.24...comfyui-touch-tooltips-v0.1.25) (2027-01-02)
+
+
+### Miscellaneous
+
+* **deps:** pin dependencies ([#54](https://github.com/laurigates/comfyui-touch-tooltips/issues/54)) ([28e059d](https://github.com/laurigates/comfyui-touch-tooltips/commit/28e059d38790525f1f4ab7e0b36aa36c2606b672))
+
 ## [0.1.24](https://github.com/laurigates/comfyui-touch-tooltips/compare/comfyui-touch-tooltips-v0.1.23...comfyui-touch-tooltips-v0.1.24) (2026-12-26)
 
 
